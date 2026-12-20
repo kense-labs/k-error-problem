@@ -1,6 +1,6 @@
 # k-error-problem
 
-K0078 · 问题详情对象 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0078 · 问题详情对象 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 9457 问题详情对象构造与 JSON 序列化器，校验 HTTP 错误状态码(400..599)与非空 type/title，转义引号与控制符。
 
@@ -11,7 +11,7 @@ RFC 9457 问题详情对象构造与 JSON 序列化器，校验 HTTP 错误状�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import error_problem;`：
 
 ```sh
-k add kense-labs/k-error-problem --version "^0.1.0"
+k add kense-labs/k-error-problem --version "^0.1.1"
 k lock
 k audit
 ```
