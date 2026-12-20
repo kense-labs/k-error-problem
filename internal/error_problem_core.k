@@ -1,4 +1,4 @@
-namespace core;
+namespace error_problem_core;
 import std;
 
 fn push_u64_dec(val: i64, out: u8[>..]&) {

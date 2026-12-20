@@ -1,6 +1,6 @@
 package {
     name = "error_problem"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0078 K 问题详情对象 (基础库 / 错误与诊断)"

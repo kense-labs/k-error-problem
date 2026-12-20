@@ -1,6 +1,6 @@
 namespace error_problem;
 import std;
-import .internal.core;
+import .internal.error_problem_core;
 
 struct Problem {
     status: i64  = 0,
@@ -22,14 +22,14 @@ fn make_problem(status: i64, type_uri: const u8[:], title: const u8[:], detail: 
         return 2;
     }
     out_json.append("{\"type\":");
-    core::push_json_str(type_uri, out_json);
+    error_problem_core::push_json_str(type_uri, out_json);
     out_json.append(",\"title\":");
-    core::push_json_str(title, out_json);
+    error_problem_core::push_json_str(title, out_json);
     out_json.append(",\"status\":");
-    core::push_u64_dec(status, out_json);
+    error_problem_core::push_u64_dec(status, out_json);
     if detail.len > 0 {
         out_json.append(",\"detail\":");
-        core::push_json_str(detail, out_json);
+        error_problem_core::push_json_str(detail, out_json);
     }
     out_json.push(125);
     meta = Problem { status: status, valid: true };
