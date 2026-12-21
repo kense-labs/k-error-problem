@@ -7,13 +7,13 @@ struct Problem {
     valid:  bool = false,
 }
 
-fn problem_diagnostic(rc: i64) -> const u8[:] {
+inline fn problem_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "status must be in 400..599"; }
     return "type_uri and title must be non-empty";
 }
 
-fn make_problem(status: i64, type_uri: const u8[:], title: const u8[:], detail: const u8[:], out_json: u8[>..]&, meta: Problem&) -> i64 {
+inline fn make_problem(status: i64, type_uri: const u8[:], title: const u8[:], detail: const u8[:], out_json: u8[>..]&, meta: Problem&) -> i64 {
     meta = Problem { .. };
     if status < 400 || status > 599 {
         return 1;
