@@ -2,6 +2,11 @@
 
 All notable changes to `k-error-problem` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- `make_problem_with_instance`, `is_client_error`, `is_server_error`, `content_type`, and `default_title` for RFC 9457 Problem Details responses.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

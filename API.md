@@ -3,8 +3,13 @@
 建议导入名为 `error_problem`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-make_problem(input, options) -> Result
-problem_diagnostic(error) -> Diagnostic
+make_problem(status, type_uri, title, detail, out_json, meta) -> i64
+make_problem_with_instance(status, type_uri, title, detail, instance, out_json, meta) -> i64
+is_client_error(status) -> bool
+is_server_error(status) -> bool
+content_type() -> const u8[:]
+default_title(status) -> const u8[:]
+problem_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

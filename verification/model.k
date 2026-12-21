@@ -26,4 +26,9 @@ fn main() {
             k += 1;
         }
     }
+    var jsi: u8[>..] = [];
+    var mi = error_problem::Problem { .. };
+    let rci = error_problem::make_problem_with_instance(503, "about:blank", error_problem::default_title(503), "busy", "/api/v1", jsi, mi);
+    let ok_i = mi.valid && error_problem::is_server_error(503) && !error_problem::is_client_error(503) && error_problem::content_type() == "application/problem+json" && jsi.len > 20;
+    law(k, true, rci == 0, ok_i);
 }

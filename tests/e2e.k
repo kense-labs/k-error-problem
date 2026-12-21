@@ -23,5 +23,12 @@ fn main() {
     let rc_empty = error_problem::make_problem(400, "", "Bad Request", "", bad2, p);
     assert(rc_empty == 2 && !p.valid && error_problem::problem_diagnostic(rc_empty) == "type_uri and title must be non-empty");
     assert(error_problem::problem_diagnostic(0) == "ok");
+    // 05: make_problem_with_instance, is_client_error, is_server_error, content_type, default_title
+    var jsi: u8[>..] = [];
+    assert(error_problem::make_problem_with_instance(409, "about:blank", error_problem::default_title(409), "dup", "/orders/1", jsi, p) == 0);
+    assert(jsi[..] == "{\"type\":\"about:blank\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"dup\",\"instance\":\"/orders/1\"}");
+    assert(error_problem::is_client_error(409) && !error_problem::is_server_error(409));
+    assert(error_problem::is_server_error(503) && !error_problem::is_client_error(503));
+    assert(error_problem::content_type() == "application/problem+json" && error_problem::default_title(503) == "Service Unavailable");
     print("E2E OK");
 }
