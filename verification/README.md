@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `7e45ed80369beed5b3a7a7aaccd082285f490b1b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `68212c3f6046eb769ba2ffd8eff58b61916e0d46`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 9457 问题详情对象构造与 JSON 序列化器，校验 HTTP 错误状态码(400..599)与非空 type/title，转义引号与控制符。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 5 个，为假的有 11 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 6 个，为假的有 11 个。
 - 输入边界为状态码 {200,399,400,404,500,599,600} 与空/非空 title 的组合，验证状态边界与序列化输出包含完整 JSON 结构。
-- 契约文件 SHA-256 为 `2759016f4492cf3477cdbfad56a558cdfca63042edecea86799ba75a09ba9c88`。
+- 契约文件 SHA-256 为 `5327db074613f4b699eb0dc0b5c9fbfee2800b4a7f957e92027f0a54e4cac10b`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
