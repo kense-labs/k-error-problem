@@ -4,5 +4,12 @@
   "mutant": [
     "if status < 400 || status > 599",
     "if status < 400 || status >= 599"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "7e45ed80369beed5b3a7a7aaccd082285f490b1b",
+    "preservedRowsSha256": "9dedae99b2bf22e0b6f1f3eecce43f1d861eefee795e1c4b99e88a52ff597486"
+  }
 }
